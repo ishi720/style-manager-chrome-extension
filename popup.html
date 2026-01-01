@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Style Manager</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1 class="title">Style Manager</h1>
+      <div class="url-display" id="currentUrl"></div>
+    </header>
+
+    <div class="toggle-section">
+      <label class="toggle">
+        <input type="checkbox" id="enableToggle" checked>
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">スタイル有効</span>
+      </label>
+    </div>
+
+    <div class="editor-section">
+      <label class="editor-label">カスタムCSS</label>
+      <textarea 
+        id="cssEditor" 
+        class="css-editor" 
+        placeholder="/* CSSを入力してください */&#10;body {&#10;  background: #1a1a1a;&#10;}"
+        spellcheck="false"
+      ></textarea>
+    </div>
+
+    <div class="match-section">
+      <label class="match-label">マッチングタイプ</label>
+      <div class="match-options">
+        <label class="radio-option">
+          <input type="radio" name="matchType" value="exact" checked>
+          <span class="radio-custom"></span>
+          <span>完全一致</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="matchType" value="domain">
+          <span class="radio-custom"></span>
+          <span>ドメイン全体</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="matchType" value="prefix">
+          <span class="radio-custom"></span>
+          <span>URL前方一致</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="saveBtn" class="btn btn-primary">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+          <polyline points="17 21 17 13 7 13 7 21"/>
+          <polyline points="7 3 7 8 15 8"/>
+        </svg>
+        保存
+      </button>
+      <button id="deleteBtn" class="btn btn-danger">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+        削除
+      </button>
+    </div>
+
+    <div class="status" id="status"></div>
+
+    <div class="saved-styles-section">
+      <h2 class="section-title">保存済みスタイル</h2>
+      <div id="savedList" class="saved-list"></div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
